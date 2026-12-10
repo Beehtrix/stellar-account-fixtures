@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-17 00:10Z (touch)
+Last updated: 2026-12-17 01:16Z (task 2.56: refuse bad roadmap path)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -36,9 +36,9 @@ empty gap list is gate G2.
 |---|---|---|---|---|
 | 0 | Ground truth | 6 | 6 | 100% |
 | 1 | Repository wrapper | 10 | 10 | 100% |
-| 2 | Coverage | 53 | 55 | 96% |
+| 2 | Coverage | 54 | 56 | 96% |
 | 3 | Consumer contract | 4 | 5 | 80% |
-| **All phases** | **Readiness total** | **73** | **76** | **96%** |
+| **All phases** | **Readiness total** | **74** | **77** | **96%** |
 | Gates | G1 to G5 | 3 | 5 | 60% |
 <!-- PROGRESS:END -->
 
@@ -182,6 +182,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.53** Pin `capture` boundary behaviour in `tests/test_tools_capturepy_capture.py`. S. Deps: none. Done when: valid capture and refusals are asserted. **Issue:** #265. (done 2026-12-16: `tests/test_tools_capturepy_capture.py` pins capture writes and refusals.)
 - [x] **2.54** Pin `capture.main` boundary behaviour in `tests/test_tools_capturepy_main.py`. S. Deps: none. Done when: exit codes 0, 1 and 2 and output streams are asserted. **Issue:** #266. (done 2026-12-16: `tests/test_tools_capturepy_main.py` pins the CLI contract.)
 - [x] **2.55** Pin `manifest.main` boundary behaviour in `tests/test_tools_manifestpy_main.py`. S. Deps: none. Done when: JSON Lines output and exit code are asserted. **Issue:** #270. (done 2026-12-16: `tests/test_tools_manifestpy_main.py` pins the manifest CLI.)
+- [x] **2.56** Refuse a `--check` path that is a directory or does not exist with one stderr line naming the path and exit 2 in `scripts/roadmap_progress.py`, covered by `tests/test_roadmap_progress_bad_path.py`. S. Deps: none. Done when: a directory and a missing path each print one line naming the path and exit 2, the default roadmap still passes, and the new subprocess suite passes. **Issue:** #211. (done 2026-12-17 01:16: the refusal runs before `Path.read_text`, so `IsADirectoryError` and `FileNotFoundError` can no longer escape as tracebacks.)
 
 ### Phase 3: Consumer contract
 
@@ -205,6 +206,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
+| 2026-12-17 01:16 | Task 2.56 (closing #211): `scripts/roadmap_progress.py` refuses a path that is a directory or does not exist with one stderr line naming the path and exit 2, following the convention `validate.py` already uses, instead of letting an `IsADirectoryError` or `FileNotFoundError` traceback escape. The default path and the exit 1 stale-table path are unchanged. `tests/test_roadmap_progress_bad_path.py` drives both cases as subprocesses. README metrics and badge data were regenerated for the added cases. | 2.56 |
 | 2026-12-16 19:06 | Tasks 2.52 to 2.55 (closing #263, #265, #266, #270): pin `toml_escape`, `capture`, `capture.main` and `manifest.main` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
 | 2026-11-26 02:12 | Task 2.51 (closing #104): add `scripts/check_docs_links.py` to verify relative markdown links and heading anchors across `README.md`, `CONTRIBUTING.md`, `SCHEMA.md`, and `docs/`, plus subprocess tests in `tests/test_docs_link_check.py`, and regenerate README metrics and badges via `scripts/sync_readme.py`. Issue #6 (Gate G5) stays unticked because external consumer CI proof in Gauge or Airlock cannot be created inside this repository. | 2.51 |
 | 2026-11-25 10:15 | Repair the duplicated roadmap tail that the 2.54 merge appended: conflict markers, a second copy of Phase 3, the decision log and the changelog, and tasks 2.39 to 2.42 repeated as 2.48 to 2.52. Phase 2 is one numbered run from 2.1 to 2.50, the changelog references point at the tasks they describe, and `tests/test_roadmap_task_guard.py` fails when a merge drops task lines, reuses a number or names a task the list does not contain. |
